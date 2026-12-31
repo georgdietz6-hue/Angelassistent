@@ -1,2 +1,2 @@
 # Angelassistent
-Mehrsprachiger digotaler angelassistent
+Mehrsprachiger digitaler angelassistent
