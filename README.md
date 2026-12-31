@@ -1,0 +1,2 @@
+# Angelassistent
+Mehrsprachiger digotaler angelassistent
