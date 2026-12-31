@@ -1,203 +1,358 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b35">
 <title>Angelassistent</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #edf3f2;
-  color: #17333b;
-}
-
-header {
-  background: linear-gradient(135deg, #102b35, #176b70);
-  color: white;
-  padding: 32px 22px;
-  border-radius: 0 0 28px 28px;
-}
-
-.logo {
-  font-size: 15px;
-  opacity: .8;
-}
-
-h1 {
-  font-size: 32px;
-  margin: 18px 0 8px;
-}
-
-header p {
-  margin-bottom: 20px;
-  line-height: 1.5;
-}
-
-select {
-  padding: 12px;
-  border-radius: 10px;
-  border: none;
-  font-size: 15px;
-}
-
-main {
-  padding: 22px;
-}
-
-h2 {
-  font-size: 21px;
-}
-
-.card {
-  background: white;
-  padding: 20px;
-  margin: 14px 0;
-  border-radius: 17px;
-  box-shadow: 0 4px 14px #0000000c;
-}
-
-.card span {
-  font-size: 30px;
-}
-
-.card h3 {
-  margin: 10px 0 5px;
-}
-
-.card p {
-  color: #687b7e;
-  margin: 0;
-  line-height: 1.4;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #718184;
-  font-size: 13px;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#edf3f2;color:#17333b}
+header{background:linear-gradient(135deg,#102b35,#176b70);color:white;padding:28px 20px 30px;border-radius:0 0 26px 26px}
+.logo{font-size:13px;opacity:.85}
+h1{font-size:30px;margin:17px 0 8px}
+header p{line-height:1.5}
+select,button,input,textarea{font:inherit}
+select{padding:11px;border-radius:10px;border:0}
+main{padding:18px;max-width:700px;margin:auto}
+h2{font-size:21px}
+h3{margin:8px 0}
+.card{background:white;padding:18px;margin:13px 0;border-radius:17px;box-shadow:0 4px 14px #0000000c}
+.menu-card{display:flex;align-items:center;gap:15px;cursor:pointer}
+.menu-card span{font-size:30px}
+.menu-card p{color:#687b7e;margin:4px 0 0;font-size:14px}
+button{border:0;border-radius:10px;background:#176b70;color:white;padding:12px 16px;cursor:pointer}
+button:active{opacity:.8}
+input,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd8d6;border-radius:9px;background:white;color:#17333b}
+label{font-size:14px;font-weight:bold}
+.secondary{background:#e5efed;color:#17333b}
+.hidden{display:none!important}
+.back{margin:4px 0 15px}
+.result{background:#eaf3f1;padding:13px;border-radius:10px;margin-top:12px;line-height:1.5}
+.catch{border-bottom:1px solid #ddd;padding:12px 0}
+.catch:last-child{border:0}
+.small{font-size:13px;color:#718184}
+a{color:#176b70;font-weight:bold}
+footer{text-align:center;padding:25px;color:#718184;font-size:13px}
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="logo">🎣 DEIN DIGITALER ANGELBEGLEITER</div>
-  <h1 id="title">Angelassistent</h1>
-  <p id="subtitle">Dein Begleiter am Wasser. Alles rund ums Angeln an einem Ort.</p>
-
-  <select id="language" onchange="changeLanguage(this.value)">
-    <option value="de">🇩🇪 Deutsch</option>
-    <option value="et">🇪🇪 Eesti</option>
-    <option value="ru">🇷🇺 Русский</option>
-  </select>
+<div class="logo">🎣 DEIN DIGITALER ANGELBEGLEITER</div>
+<h1 id="title">Angelassistent</h1>
+<p id="subtitle">Dein Begleiter am Wasser. Alles rund ums Angeln an einem Ort.</p>
+<select id="language" onchange="changeLanguage(this.value)">
+<option value="de">🇩🇪 Deutsch</option>
+<option value="et">🇪🇪 Eesti</option>
+<option value="ru">🇷🇺 Русский</option>
+</select>
 </header>
 
 <main>
-  <h2 id="menuTitle">Was möchtest du machen?</h2>
+<section id="home">
+<h2 id="menuTitle">Was möchtest du machen?</h2>
 
-  <div class="card">
-    <span>🌊</span>
-    <h3 id="waterTitle">Angelgewässer</h3>
-    <p id="waterText">Entdecke interessante Angelgewässer.</p>
-  </div>
+<div class="card menu-card" onclick="showPage('weather')">
+<span>🌤️</span><div><h3 id="weatherTitle">Angelwetter</h3><p id="weatherText">Wetter und Bedingungen am Wasser.</p></div>
+</div>
 
-  <div class="card">
-    <span>🌤️</span>
-    <h3 id="weatherTitle">Angelwetter</h3>
-    <p id="weatherText">Wetter und Bedingungen am Wasser.</p>
-  </div>
+<div class="card menu-card" onclick="showPage('water')">
+<span>🌊</span><div><h3 id="waterTitle">Angelgewässer</h3><p id="waterText">Finde Angelplätze in deiner Umgebung.</p></div>
+</div>
 
-  <div class="card">
-    <span>🐟</span>
-    <h3 id="catchTitle">Mein Fangbuch</h3>
-    <p id="catchText">Halte deine Fänge und Erlebnisse fest.</p>
-  </div>
+<div class="card menu-card" onclick="showPage('catch')">
+<span>🐟</span><div><h3 id="catchTitle">Mein Fangbuch</h3><p id="catchText">Speichere deine Fänge und Erlebnisse.</p></div>
+</div>
 
-  <div class="card">
-    <span>🎯</span>
-    <h3 id="tipsTitle">Angeltipps</h3>
-    <p id="tipsText">Wissen, Tricks und hilfreiche Informationen.</p>
-  </div>
+<div class="card menu-card" onclick="showPage('tips')">
+<span>🎯</span><div><h3 id="tipsTitle">Angeltipps</h3><p id="tipsText">Fischarten und hilfreiche Tipps.</p></div>
+</div>
+
+<div class="card menu-card" onclick="showPage('rules')">
+<span>📋</span><div><h3 id="rulesTitle">Schonzeiten und Regeln</h3><p id="rulesText">Estnische Angelvorschriften prüfen.</p></div>
+</div>
+</section>
+
+<!-- WETTER -->
+<section id="weather" class="hidden">
+<button class="secondary back" onclick="showPage('home')">← Zurück</button>
+<h2 id="weatherHeading">🌤️ Angelwetter</h2>
+<div class="card">
+<p id="weatherIntro">Aktuelle Wetterbedingungen an deinem Standort.</p>
+<button onclick="getWeather()" id="weatherButton">Standort und Wetter abrufen</button>
+<div id="weatherResult" class="result">Standort: Tallinn (Standard)</div>
+</div>
+</section>
+
+<!-- GEWÄSSER -->
+<section id="water" class="hidden">
+<button class="secondary back" onclick="showPage('home')">← Zurück</button>
+<h2 id="waterHeading">🌊 Angelgewässer finden</h2>
+<div class="card">
+<label id="placeLabel">Ort oder Gewässer</label>
+<input id="place" placeholder="z.B. Tallinn, Pärnu, Peipussee">
+<button onclick="findWater()" id="placeButton">Angelplätze suchen</button>
+<div id="placeResult"></div>
+</div>
+</section>
+
+<!-- FANGBUCH -->
+<section id="catch" class="hidden">
+<button class="secondary back" onclick="showPage('home')">← Zurück</button>
+<h2 id="catchHeading">🐟 Mein Fangbuch</h2>
+<div class="card">
+<label id="fishLabel">Fischart</label>
+<input id="fish" placeholder="z.B. Hecht, Barsch, Zander">
+<label id="weightLabel">Gewicht (kg)</label>
+<input id="weight" type="number" step="0.01" min="0" placeholder="z.B. 2.5">
+<label id="lengthLabel">Länge (cm)</label>
+<input id="fishLength" type="number" min="0" placeholder="z.B. 65">
+<label id="dateLabel">Datum</label>
+<input id="date" type="date">
+<label id="locationLabel">Angelplatz</label>
+<input id="location" placeholder="Gewässer oder Ort">
+<label id="notesLabel">Notizen</label>
+<textarea id="notes" rows="3" placeholder="Köder, Wetter, Fangmethode..."></textarea>
+<button onclick="saveCatch()" id="saveButton">Fang speichern</button>
+</div>
+<div class="card">
+<h3 id="savedTitle">Meine gespeicherten Fänge</h3>
+<div id="catchList"></div>
+</div>
+</section>
+
+<!-- TIPPS -->
+<section id="tips" class="hidden">
+<button class="secondary back" onclick="showPage('home')">← Zurück</button>
+<h2 id="tipsHeading">🎯 Fischarten und Angeltipps</h2>
+<div id="fishTips"></div>
+</section>
+
+<!-- REGELN -->
+<section id="rules" class="hidden">
+<button class="secondary back" onclick="showPage('home')">← Zurück</button>
+<h2 id="rulesHeading">📋 Estnische Angelregeln</h2>
+<div class="card">
+<p id="rulesIntro">Prüfe vor jedem Angelausflug die aktuellen Schonzeiten, Mindestmaße, Fanglimits und Gewässersperren.</p>
+<p><a href="https://keskkonnaamet.ee/en/wildlife-nature-protection/fishing/closed-periods-and-locations-fishing-minimum-sizes" target="_blank" rel="noopener">Aktuelle Schonzeiten und Mindestmaße ↗</a></p>
+<p><a href="https://keskkonnaamet.ee/en/wildlife-nature-protection/fishing/fishing-rights" target="_blank" rel="noopener">Angelrechte und Genehmigungen ↗</a></p>
+<p><a href="https://kalaluba.ee/" target="_blank" rel="noopener">Angelgenehmigungen kaufen ↗</a></p>
+</div>
+<div class="card">
+<h3 id="importantTitle">Wichtig</h3>
+<p id="importantText">Vorschriften können je nach Gewässer, Fischart, Fanggerät und Datum unterschiedlich sein. Prüfe immer die aktuellen amtlichen Angaben. Die App ersetzt keine Angelgenehmigung.</p>
+</div>
+</section>
 </main>
 
-<footer>
-  Angelassistent · Gemeinsam am Wasser
-</footer>
+<footer>Angelassistent · Gemeinsam am Wasser 🎣</footer>
 
 <script>
-const translations = {
-  de: {
-    title: "Angelassistent",
-    subtitle: "Dein Begleiter am Wasser. Alles rund ums Angeln an einem Ort.",
-    menuTitle: "Was möchtest du machen?",
-    waterTitle: "Angelgewässer",
-    waterText: "Entdecke interessante Angelgewässer.",
-    weatherTitle: "Angelwetter",
-    weatherText: "Wetter und Bedingungen am Wasser.",
-    catchTitle: "Mein Fangbuch",
-    catchText: "Halte deine Fänge und Erlebnisse fest.",
-    tipsTitle: "Angeltipps",
-    tipsText: "Wissen, Tricks und hilfreiche Informationen."
-  },
-  et: {
-    title: "Kalapüügiassistent",
-    subtitle: "Sinu kaaslane vee ääres. Kõik kalapüügiks vajalik ühes kohas.",
-    menuTitle: "Mida soovid teha?",
-    waterTitle: "Kalaveekogud",
-    waterText: "Avasta huvitavaid kalastuskohti.",
-    weatherTitle: "Kalapüügialane ilm",
-    weatherText: "Ilm ja tingimused vee ääres.",
-    catchTitle: "Minu saagipäevik",
-    catchText: "Salvesta oma saagid ja elamused.",
-    tipsTitle: "Kalastusnõuanded",
-    tipsText: "Teadmised, nipid ja kasulik info."
-  },
-  ru: {
-    title: "Рыболовный помощник",
-    subtitle: "Твой помощник на водоёме. Всё для рыбалки в одном месте.",
-    menuTitle: "Что ты хочешь сделать?",
-    waterTitle: "Места для рыбалки",
-    waterText: "Открой для себя интересные места для рыбалки.",
-    weatherTitle: "Погода для рыбалки",
-    weatherText: "Погода и условия на водоёме.",
-    catchTitle: "Мой дневник улова",
-    catchText: "Записывай свои уловы и впечатления.",
-    tipsTitle: "Советы рыболовам",
-    tipsText: "Знания, хитрости и полезная информация."
-  }
+const translations={
+de:{
+title:"Angelassistent",subtitle:"Dein Begleiter am Wasser. Alles rund ums Angeln an einem Ort.",
+menuTitle:"Was möchtest du machen?",
+weatherTitle:"Angelwetter",weatherText:"Wetter und Bedingungen am Wasser.",
+waterTitle:"Angelgewässer",waterText:"Finde Angelplätze in deiner Umgebung.",
+catchTitle:"Mein Fangbuch",catchText:"Speichere deine Fänge und Erlebnisse.",
+tipsTitle:"Angeltipps",tipsText:"Fischarten und hilfreiche Tipps.",
+rulesTitle:"Schonzeiten und Regeln",rulesText:"Estnische Angelvorschriften prüfen.",
+weatherHeading:"🌤️ Angelwetter",weatherIntro:"Aktuelle Wetterbedingungen an deinem Standort.",
+weatherButton:"Standort und Wetter abrufen",waterHeading:"🌊 Angelgewässer finden",
+placeLabel:"Ort oder Gewässer",placeButton:"Angelplätze suchen",
+catchHeading:"🐟 Mein Fangbuch",fishLabel:"Fischart",weightLabel:"Gewicht (kg)",
+lengthLabel:"Länge (cm)",dateLabel:"Datum",locationLabel:"Angelplatz",notesLabel:"Notizen",
+saveButton:"Fang speichern",savedTitle:"Meine gespeicherten Fänge",
+tipsHeading:"🎯 Fischarten und Angeltipps",rulesHeading:"📋 Estnische Angelregeln",
+rulesIntro:"Prüfe vor jedem Angelausflug die aktuellen Schonzeiten, Mindestmaße, Fanglimits und Gewässersperren.",
+importantTitle:"Wichtig",
+importantText:"Vorschriften können je nach Gewässer, Fischart, Fanggerät und Datum unterschiedlich sein. Prüfe immer die aktuellen amtlichen Angaben. Die App ersetzt keine Angelgenehmigung.",
+saved:"Gespeichert!",empty:"Noch keine Fänge gespeichert.",
+deleted:"Löschen",wind:"Wind",temperature:"Temperatur",pressure:"Luftdruck",conditions:"Wetter",
+error:"Wetter konnte nicht geladen werden. Bitte Standortfreigabe und Internet prüfen.",
+locationError:"Standort konnte nicht abgerufen werden. Bitte Standortfreigabe erlauben.",
+enterPlace:"Bitte einen Ort eingeben."
+},
+et:{
+title:"Kalapüügiassistent",subtitle:"Sinu kaaslane vee ääres. Kõik kalapüügiks vajalik ühes kohas.",
+menuTitle:"Mida soovid teha?",weatherTitle:"Kalapüügialane ilm",weatherText:"Ilm ja tingimused vee ääres.",
+waterTitle:"Kalaveekogud",waterText:"Leia kalastuskohad enda lähedal.",
+catchTitle:"Minu saagipäevik",catchText:"Salvesta oma saagid ja elamused.",
+tipsTitle:"Kalastusnõuanded",tipsText:"Kalaliigid ja kasulikud nõuanded.",
+rulesTitle:"Keeluajad ja reeglid",rulesText:"Kontrolli Eesti kalapüügieeskirju.",
+weatherHeading:"🌤️ Kalapüügiilm",weatherIntro:"Praegused ilmastikutingimused sinu asukohas.",
+weatherButton:"Asukoht ja ilm",waterHeading:"🌊 Leia kalastuskohti",
+placeLabel:"Koht või veekogu",placeButton:"Otsi kalastuskohti",
+catchHeading:"🐟 Minu saagipäevik",fishLabel:"Kalaliik",weightLabel:"Kaal (kg)",
+lengthLabel:"Pikkus (cm)",dateLabel:"Kuupäev",locationLabel:"Kalastuskoht",notesLabel:"Märkmed",
+saveButton:"Salvesta saak",savedTitle:"Minu saagid",
+tipsHeading:"🎯 Kalaliigid ja nõuanded",rulesHeading:"📋 Eesti kalapüügieeskirjad",
+rulesIntro:"Enne kalale minekut kontrolli keeluajad, alammõõdud, püügipiirangud ja keelualad.",
+importantTitle:"Oluline",
+importantText:"Reeglid sõltuvad veekogust, kalaliigist, püügivahendist ja kuupäevast. Kontrolli alati ametlikku teavet. Rakendus ei asenda kalastusluba.",
+saved:"Salvestatud!",empty:"Saake pole veel salvestatud.",
+deleted:"Kustuta",wind:"Tuul",temperature:"Temperatuur",pressure:"Õhurõhk",conditions:"Ilm",
+error:"Ilmaandmeid ei saanud laadida. Kontrolli internetti ja asukohaluba.",
+locationError:"Asukohta ei saanud määrata. Luba asukohateenus.",
+enterPlace:"Sisesta koht."
+},
+ru:{
+title:"Рыболовный помощник",subtitle:"Твой помощник на водоёме. Всё для рыбалки в одном месте.",
+menuTitle:"Что ты хочешь сделать?",weatherTitle:"Погода для рыбалки",weatherText:"Погода и условия на водоёме.",
+waterTitle:"Места для рыбалки",waterText:"Найди места для рыбалки поблизости.",
+catchTitle:"Мой дневник улова",catchText:"Сохраняй свои уловы и впечатления.",
+tipsTitle:"Советы рыболовам",tipsText:"Виды рыб и полезные советы.",
+rulesTitle:"Запреты и правила",rulesText:"Проверь правила рыбалки в Эстонии.",
+weatherHeading:"🌤️ Погода для рыбалки",weatherIntro:"Текущие погодные условия в твоём местоположении.",
+weatherButton:"Определить место и погоду",waterHeading:"🌊 Найти места для рыбалки",
+placeLabel:"Город или водоём",placeButton:"Найти места для рыбалки",
+catchHeading:"🐟 Мой дневник улова",fishLabel:"Вид рыбы",weightLabel:"Вес (кг)",
+lengthLabel:"Длина (см)",dateLabel:"Дата",locationLabel:"Место ловли",notesLabel:"Заметки",
+saveButton:"Сохранить улов",savedTitle:"Мои уловы",
+tipsHeading:"🎯 Виды рыб и советы",rulesHeading:"📋 Правила рыбалки в Эстонии",
+rulesIntro:"Перед рыбалкой проверь запретные периоды, минимальные размеры, лимиты улова и закрытые зоны.",
+importantTitle:"Важно",
+importantText:"Правила зависят от водоёма, вида рыбы, снастей и даты. Всегда проверяй официальную информацию. Приложение не заменяет разрешение на рыбалку.",
+saved:"Сохранено!",empty:"Уловов пока нет.",
+deleted:"Удалить",wind:"Ветер",temperature:"Температура",pressure:"Давление",conditions:"Погода",
+error:"Не удалось загрузить погоду. Проверь интернет и доступ к местоположению.",
+locationError:"Не удалось определить местоположение. Разреши доступ.",
+enterPlace:"Введи название места."
+}
 };
 
-function changeLanguage(lang) {
-  const t = translations[lang];
-  document.getElementById("title").textContent = t.title;
-  document.getElementById("subtitle").textContent = t.subtitle;
-  document.getElementById("menuTitle").textContent = t.menuTitle;
-  document.getElementById("waterTitle").textContent = t.waterTitle;
-  document.getElementById("waterText").textContent = t.waterText;
-  document.getElementById("weatherTitle").textContent = t.weatherTitle;
-  document.getElementById("weatherText").textContent = t.weatherText;
-  document.getElementById("catchTitle").textContent = t.catchTitle;
-  document.getElementById("catchText").textContent = t.catchText;
-  document.getElementById("tipsTitle").textContent = t.tipsTitle;
-  document.getElementById("tipsText").textContent = t.tipsText;
-  localStorage.setItem("angelanguage", lang);
+let lang="de";
+function tr(key){return translations[lang][key]||translations.de[key]||key;}
+
+function changeLanguage(value){
+lang=value;
+document.documentElement.lang=value;
+const t=translations[value];
+Object.keys(t).forEach(key=>{
+const el=document.getElementById(key);
+if(el && !["placeLabel","fishLabel","weightLabel","lengthLabel","dateLabel","locationLabel","notesLabel"].includes(key)) el.textContent=t[key];
+});
+document.getElementById("placeLabel").textContent=t.placeLabel;
+document.getElementById("fishLabel").textContent=t.fishLabel;
+document.getElementById("weightLabel").textContent=t.weightLabel;
+document.getElementById("lengthLabel").textContent=t.lengthLabel;
+document.getElementById("dateLabel").textContent=t.dateLabel;
+document.getElementById("locationLabel").textContent=t.locationLabel;
+document.getElementById("notesLabel").textContent=t.notesLabel;
+localStorage.setItem("angelanguage",value);
+renderCatches();
+renderTips();
 }
 
-const saved = localStorage.getItem("angelanguage");
-const browserLang = navigator.language.slice(0, 2);
-const initialLang = saved || (translations[browserLang] ? browserLang : "de");
+function showPage(page){
+["home","weather","water","catch","tips","rules"].forEach(id=>{
+document.getElementById(id).classList.toggle("hidden",id!==page);
+});
+if(page==="catch") renderCatches();
+if(page==="tips") renderTips();
+window.scrollTo(0,0);
+}
 
-document.getElementById("language").value = initialLang;
-changeLanguage(initialLang);
+async function getWeather(){
+const box=document.getElementById("weatherResult");
+box.textContent="…";
+function load(lat,lon){
+fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,pressure_msl,wind_speed_10m,weather_code&timezone=auto`)
+.then(r=>{if(!r.ok)throw Error();return r.json();})
+.then(data=>{
+const w=data.current;
+const names={0:"Klar",1:"Überwiegend klar",2:"Teilweise bewölkt",3:"Bewölkt",45:"Nebel",48:"Nebel",51:"Nieselregen",53:"Nieselregen",55:"Starker Nieselregen",61:"Regen",63:"Regen",65:"Starker Regen",71:"Schnee",73:"Schnee",75:"Starker Schnee",80:"Regenschauer",81:"Regenschauer",82:"Starke Regenschauer",95:"Gewitter"};
+const weather=names[w.weather_code]||"Wetter";
+box.innerHTML=`<strong>${weather}</strong><br>🌡️ ${tr("temperature")}: ${w.temperature_2m} °C<br>💨 ${tr("wind")}: ${w.wind_speed_10m} km/h<br>🌬️ ${tr("pressure")}: ${w.pressure_msl} hPa<br>💧 Luftfeuchtigkeit: ${w.relative_humidity_2m}%<br><small>${data.timezone} · ${w.time}</small>`;
+})
+.catch(()=>box.textContent=tr("error"));
+}
+if(navigator.geolocation){
+navigator.geolocation.getCurrentPosition(
+p=>load(p.coords.latitude,p.coords.longitude),
+()=>load(59.437,24.7536),
+{timeout:10000}
+);
+}else{load(59.437,24.7536);}
+}
+
+function findWater(){
+const value=document.getElementById("place").value.trim();
+if(!value){document.getElementById("placeResult").textContent=tr("enterPlace");return;}
+const query=encodeURIComponent("Angelplätze Angeln "+value);
+document.getElementById("placeResult").innerHTML=
+`<div class="result">🌊 ${value}<br><br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${query}">Angelplätze auf Google Maps öffnen ↗</a><br><br><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query=${encodeURIComponent(value)}">Gewässer auf OpenStreetMap ansehen ↗</a></div>`;
+}
+
+function getCatches(){
+try{return JSON.parse(localStorage.getItem("angelcatches")||"[]");}
+catch(e){return [];}
+}
+function saveCatch(){
+const fish=document.getElementById("fish").value.trim();
+if(!fish){alert(tr("fishLabel"));return;}
+const entry={
+id:Date.now(),fish,
+weight:document.getElementById("weight").value,
+length:document.getElementById("fishLength").value,
+date:document.getElementById("date").value,
+location:document.getElementById("location").value,
+notes:document.getElementById("notes").value
+};
+const list=getCatches();
+list.unshift(entry);
+localStorage.setItem("angelcatches",JSON.stringify(list));
+["fish","weight","fishLength","date","location","notes"].forEach(id=>document.getElementById(id).value="");
+renderCatches();
+alert(tr("saved"));
+}
+function deleteCatch(id){
+const list=getCatches().filter(item=>item.id!==id);
+localStorage.setItem("angelcatches",JSON.stringify(list));
+renderCatches();
+}
+function renderCatches(){
+const list=getCatches();
+const box=document.getElementById("catchList");
+if(!list.length){box.textContent=tr("empty");return;}
+box.innerHTML=list.map(c=>`
+<div class="catch">
+<strong>🐟 ${escapeHTML(c.fish)}</strong><br>
+${c.weight?escapeHTML(c.weight)+" kg · ":""}${c.length?escapeHTML(c.length)+" cm · ":""}
+${escapeHTML(c.date||"")}<br>
+${escapeHTML(c.location||"")}<br>
+<span class="small">${escapeHTML(c.notes||"")}</span><br>
+<button class="secondary" onclick="deleteCatch(${c.id})">${tr("deleted")}</button>
+</div>`).join("");
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+const fishData=[
+{icon:"🐊",de:"Hecht",et:"Haug",ru:"Щука",tip:"Köderfisch oder große Gummiköder. Suche Krautkanten und flache Buchten."},
+{icon:"🐟",de:"Barsch",et:"Ahven",ru:"Окунь",tip:"Kleine Gummifische, Spinner und Würmer. Suche Steinpackungen und Strukturen."},
+{icon:"🐠",de:"Zander",et:"Koha",ru:"Судак",tip:"Gummifische am Grund. Besonders interessant sind Kanten und tiefere Bereiche."},
+{icon:"🐟",de:"Meerforelle",et:"Meriforell",ru:"Морская форель",tip:"Küstenbereiche, Strömung und wechselnde Wassertiefen beachten."},
+{icon:"🐟",de:"Plötze",et:"Särg",ru:"Плотва",tip:"Feine Posenmontage und kleine Haken. Ruhige Plätze und Futterstellen suchen."},
+{icon:"🐟",de:"Brasse",et:"Latikas",ru:"Лещ",tip:"Grundmontage mit Wurm oder Mais. Bodenbereiche mit Futter anlocken."}
+];
+function renderTips(){
+document.getElementById("fishTips").innerHTML=fishData.map(f=>`
+<div class="card"><h3>${f.icon} ${f[lang]}</h3><p>${f.tip}</p></div>
+`).join("");
+}
+
+const saved=localStorage.getItem("angelanguage");
+const browserLang=navigator.language.slice(0,2);
+const initial=saved||(["de","et","ru"].includes(browserLang)?browserLang:"de");
+document.getElementById("language").value=initial;
+changeLanguage(initial);
+document.getElementById("date").value=new Date().toISOString().slice(0,10);
 </script>
-
 </body>
 </html>
+
