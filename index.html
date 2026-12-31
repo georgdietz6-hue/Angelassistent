@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b35">
+<title>Angelassistent</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #edf3f2;
+  color: #17333b;
+}
+
+header {
+  background: linear-gradient(135deg, #102b35, #176b70);
+  color: white;
+  padding: 32px 22px;
+  border-radius: 0 0 28px 28px;
+}
+
+.logo {
+  font-size: 15px;
+  opacity: .8;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 18px 0 8px;
+}
+
+header p {
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+select {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 15px;
+}
+
+main {
+  padding: 22px;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin: 14px 0;
+  border-radius: 17px;
+  box-shadow: 0 4px 14px #0000000c;
+}
+
+.card span {
+  font-size: 30px;
+}
+
+.card h3 {
+  margin: 10px 0 5px;
+}
+
+.card p {
+  color: #687b7e;
+  margin: 0;
+  line-height: 1.4;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718184;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎣 DEIN DIGITALER ANGELBEGLEITER</div>
+  <h1 id="title">Angelassistent</h1>
+  <p id="subtitle">Dein Begleiter am Wasser. Alles rund ums Angeln an einem Ort.</p>
+
+  <select id="language" onchange="changeLanguage(this.value)">
+    <option value="de">🇩🇪 Deutsch</option>
+    <option value="et">🇪🇪 Eesti</option>
+    <option value="ru">🇷🇺 Русский</option>
+  </select>
+</header>
+
+<main>
+  <h2 id="menuTitle">Was möchtest du machen?</h2>
+
+  <div class="card">
+    <span>🌊</span>
+    <h3 id="waterTitle">Angelgewässer</h3>
+    <p id="waterText">Entdecke interessante Angelgewässer.</p>
+  </div>
+
+  <div class="card">
+    <span>🌤️</span>
+    <h3 id="weatherTitle">Angelwetter</h3>
+    <p id="weatherText">Wetter und Bedingungen am Wasser.</p>
+  </div>
+
+  <div class="card">
+    <span>🐟</span>
+    <h3 id="catchTitle">Mein Fangbuch</h3>
+    <p id="catchText">Halte deine Fänge und Erlebnisse fest.</p>
+  </div>
+
+  <div class="card">
+    <span>🎯</span>
+    <h3 id="tipsTitle">Angeltipps</h3>
+    <p id="tipsText">Wissen, Tricks und hilfreiche Informationen.</p>
+  </div>
+</main>
+
+<footer>
+  Angelassistent · Gemeinsam am Wasser
+</footer>
+
+<script>
+const translations = {
+  de: {
+    title: "Angelassistent",
+    subtitle: "Dein Begleiter am Wasser. Alles rund ums Angeln an einem Ort.",
+    menuTitle: "Was möchtest du machen?",
+    waterTitle: "Angelgewässer",
+    waterText: "Entdecke interessante Angelgewässer.",
+    weatherTitle: "Angelwetter",
+    weatherText: "Wetter und Bedingungen am Wasser.",
+    catchTitle: "Mein Fangbuch",
+    catchText: "Halte deine Fänge und Erlebnisse fest.",
+    tipsTitle: "Angeltipps",
+    tipsText: "Wissen, Tricks und hilfreiche Informationen."
+  },
+  et: {
+    title: "Kalapüügiassistent",
+    subtitle: "Sinu kaaslane vee ääres. Kõik kalapüügiks vajalik ühes kohas.",
+    menuTitle: "Mida soovid teha?",
+    waterTitle: "Kalaveekogud",
+    waterText: "Avasta huvitavaid kalastuskohti.",
+    weatherTitle: "Kalapüügialane ilm",
+    weatherText: "Ilm ja tingimused vee ääres.",
+    catchTitle: "Minu saagipäevik",
+    catchText: "Salvesta oma saagid ja elamused.",
+    tipsTitle: "Kalastusnõuanded",
+    tipsText: "Teadmised, nipid ja kasulik info."
+  },
+  ru: {
+    title: "Рыболовный помощник",
+    subtitle: "Твой помощник на водоёме. Всё для рыбалки в одном месте.",
+    menuTitle: "Что ты хочешь сделать?",
+    waterTitle: "Места для рыбалки",
+    waterText: "Открой для себя интересные места для рыбалки.",
+    weatherTitle: "Погода для рыбалки",
+    weatherText: "Погода и условия на водоёме.",
+    catchTitle: "Мой дневник улова",
+    catchText: "Записывай свои уловы и впечатления.",
+    tipsTitle: "Советы рыболовам",
+    tipsText: "Знания, хитрости и полезная информация."
+  }
+};
+
+function changeLanguage(lang) {
+  const t = translations[lang];
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("subtitle").textContent = t.subtitle;
+  document.getElementById("menuTitle").textContent = t.menuTitle;
+  document.getElementById("waterTitle").textContent = t.waterTitle;
+  document.getElementById("waterText").textContent = t.waterText;
+  document.getElementById("weatherTitle").textContent = t.weatherTitle;
+  document.getElementById("weatherText").textContent = t.weatherText;
+  document.getElementById("catchTitle").textContent = t.catchTitle;
+  document.getElementById("catchText").textContent = t.catchText;
+  document.getElementById("tipsTitle").textContent = t.tipsTitle;
+  document.getElementById("tipsText").textContent = t.tipsText;
+  localStorage.setItem("angelanguage", lang);
+}
+
+const saved = localStorage.getItem("angelanguage");
+const browserLang = navigator.language.slice(0, 2);
+const initialLang = saved || (translations[browserLang] ? browserLang : "de");
+
+document.getElementById("language").value = initialLang;
+changeLanguage(initialLang);
+</script>
+
+</body>
+</html>
