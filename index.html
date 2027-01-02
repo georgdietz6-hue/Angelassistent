@@ -9,18 +9,19 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#edf3f2;color:#17333b}
-header{background:linear-gradient(135deg,#102b35,#176b70);color:white;padding:28px 20px 30px;border-radius:0 0 26px 26px}
-.logo{font-size:13px;opacity:.85}
-h1{font-size:30px;margin:17px 0 8px}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(180deg,#dcebe8,#edf3f2 240px);color:#17333b}
+header{background:linear-gradient(160deg,rgba(10,32,40,.82),rgba(16,60,66,.55) 55%,rgba(23,107,112,.45)),url('barsch-hintergrund.jpg') center 62%/cover no-repeat;color:white;padding:34px 20px 40px;border-radius:0 0 26px 26px;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.logo{font-size:13px;opacity:.9;letter-spacing:1px}
+h1{font-size:32px;margin:17px 0 8px}
 header p{line-height:1.5}
 select,button,input,textarea{font:inherit}
 select{padding:11px;border-radius:10px;border:0}
 main{padding:18px;max-width:700px;margin:auto}
 h2{font-size:21px}
 h3{margin:8px 0}
-.card{background:white;padding:18px;margin:13px 0;border-radius:17px;box-shadow:0 4px 14px #0000000c}
-.menu-card{display:flex;align-items:center;gap:15px;cursor:pointer}
+.card{background:white;padding:18px;margin:13px 0;border-radius:17px;box-shadow:0 4px 14px #00000012}
+.menu-card{display:flex;align-items:center;gap:15px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.menu-card:active{transform:scale(.98)}
 .menu-card span{font-size:30px}
 .menu-card p{color:#687b7e;margin:4px 0 0;font-size:14px}
 button{border:0;border-radius:10px;background:#176b70;color:white;padding:12px 16px;cursor:pointer}
@@ -47,6 +48,7 @@ footer{text-align:center;padding:25px;color:#718184;font-size:13px}
 <select id="language" onchange="changeLanguage(this.value)">
 <option value="de">🇩🇪 Deutsch</option>
 <option value="et">🇪🇪 Eesti</option>
+<option value="en">🇬🇧 English</option>
 <option value="ru">🇷🇺 Русский</option>
 </select>
 </header>
@@ -171,7 +173,7 @@ rulesIntro:"Prüfe vor jedem Angelausflug die aktuellen Schonzeiten, Mindestmaß
 importantTitle:"Wichtig",
 importantText:"Vorschriften können je nach Gewässer, Fischart, Fanggerät und Datum unterschiedlich sein. Prüfe immer die aktuellen amtlichen Angaben. Die App ersetzt keine Angelgenehmigung.",
 saved:"Gespeichert!",empty:"Noch keine Fänge gespeichert.",
-deleted:"Löschen",wind:"Wind",temperature:"Temperatur",pressure:"Luftdruck",conditions:"Wetter",
+deleted:"Löschen",wind:"Wind",temperature:"Temperatur",pressure:"Luftdruck",conditions:"Wetter",humidity:"Luftfeuchtigkeit",
 error:"Wetter konnte nicht geladen werden. Bitte Standortfreigabe und Internet prüfen.",
 locationError:"Standort konnte nicht abgerufen werden. Bitte Standortfreigabe erlauben.",
 enterPlace:"Bitte einen Ort eingeben."
@@ -194,7 +196,7 @@ rulesIntro:"Enne kalale minekut kontrolli keeluajad, alammõõdud, püügipiiran
 importantTitle:"Oluline",
 importantText:"Reeglid sõltuvad veekogust, kalaliigist, püügivahendist ja kuupäevast. Kontrolli alati ametlikku teavet. Rakendus ei asenda kalastusluba.",
 saved:"Salvestatud!",empty:"Saake pole veel salvestatud.",
-deleted:"Kustuta",wind:"Tuul",temperature:"Temperatuur",pressure:"Õhurõhk",conditions:"Ilm",
+deleted:"Kustuta",wind:"Tuul",temperature:"Temperatuur",pressure:"Õhurõhk",conditions:"Ilm",humidity:"Õhuniiskus",
 error:"Ilmaandmeid ei saanud laadida. Kontrolli internetti ja asukohaluba.",
 locationError:"Asukohta ei saanud määrata. Luba asukohateenus.",
 enterPlace:"Sisesta koht."
@@ -217,10 +219,34 @@ rulesIntro:"Перед рыбалкой проверь запретные пер
 importantTitle:"Важно",
 importantText:"Правила зависят от водоёма, вида рыбы, снастей и даты. Всегда проверяй официальную информацию. Приложение не заменяет разрешение на рыбалку.",
 saved:"Сохранено!",empty:"Уловов пока нет.",
-deleted:"Удалить",wind:"Ветер",temperature:"Температура",pressure:"Давление",conditions:"Погода",
+deleted:"Удалить",wind:"Ветер",temperature:"Температура",pressure:"Давление",conditions:"Погода",humidity:"Влажность",
 error:"Не удалось загрузить погоду. Проверь интернет и доступ к местоположению.",
 locationError:"Не удалось определить местоположение. Разреши доступ.",
 enterPlace:"Введи название места."
+},
+en:{
+title:"Fishing Assistant",subtitle:"Your companion by the water. Everything about fishing in one place.",
+menuTitle:"What would you like to do?",
+weatherTitle:"Fishing weather",weatherText:"Weather and conditions by the water.",
+waterTitle:"Fishing waters",waterText:"Find fishing spots near you.",
+catchTitle:"My catch log",catchText:"Save your catches and experiences.",
+tipsTitle:"Fishing tips",tipsText:"Fish species and helpful tips.",
+rulesTitle:"Closed seasons and rules",rulesText:"Check Estonian fishing regulations.",
+weatherHeading:"🌤️ Fishing weather",weatherIntro:"Current weather conditions at your location.",
+weatherButton:"Get location and weather",waterHeading:"🌊 Find fishing waters",
+placeLabel:"Place or water",placeButton:"Search fishing spots",
+catchHeading:"🐟 My catch log",fishLabel:"Fish species",weightLabel:"Weight (kg)",
+lengthLabel:"Length (cm)",dateLabel:"Date",locationLabel:"Fishing spot",notesLabel:"Notes",
+saveButton:"Save catch",savedTitle:"My saved catches",
+tipsHeading:"🎯 Fish species and fishing tips",rulesHeading:"📋 Estonian fishing rules",
+rulesIntro:"Before every fishing trip, check the current closed seasons, minimum sizes, catch limits and closed areas.",
+importantTitle:"Important",
+importantText:"Rules can differ by water, fish species, gear and date. Always check the current official information. The app does not replace a fishing permit.",
+saved:"Saved!",empty:"No catches saved yet.",
+deleted:"Delete",wind:"Wind",temperature:"Temperature",pressure:"Air pressure",conditions:"Weather",humidity:"Humidity",
+error:"Weather could not be loaded. Please check location access and internet.",
+locationError:"Location could not be retrieved. Please allow location access.",
+enterPlace:"Please enter a place."
 }
 };
 
@@ -264,9 +290,14 @@ fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&c
 .then(r=>{if(!r.ok)throw Error();return r.json();})
 .then(data=>{
 const w=data.current;
-const names={0:"Klar",1:"Überwiegend klar",2:"Teilweise bewölkt",3:"Bewölkt",45:"Nebel",48:"Nebel",51:"Nieselregen",53:"Nieselregen",55:"Starker Nieselregen",61:"Regen",63:"Regen",65:"Starker Regen",71:"Schnee",73:"Schnee",75:"Starker Schnee",80:"Regenschauer",81:"Regenschauer",82:"Starke Regenschauer",95:"Gewitter"};
-const weather=names[w.weather_code]||"Wetter";
-box.innerHTML=`<strong>${weather}</strong><br>🌡️ ${tr("temperature")}: ${w.temperature_2m} °C<br>💨 ${tr("wind")}: ${w.wind_speed_10m} km/h<br>🌬️ ${tr("pressure")}: ${w.pressure_msl} hPa<br>💧 Luftfeuchtigkeit: ${w.relative_humidity_2m}%<br><small>${data.timezone} · ${w.time}</small>`;
+const weatherNames={
+de:{0:"Klar",1:"Überwiegend klar",2:"Teilweise bewölkt",3:"Bewölkt",45:"Nebel",48:"Nebel",51:"Nieselregen",53:"Nieselregen",55:"Starker Nieselregen",61:"Regen",63:"Regen",65:"Starker Regen",71:"Schnee",73:"Schnee",75:"Starker Schnee",80:"Regenschauer",81:"Regenschauer",82:"Starke Regenschauer",95:"Gewitter"},
+et:{0:"Selge",1:"Enamasti selge",2:"Osaliselt pilves",3:"Pilves",45:"Udu",48:"Udu",51:"Nõrk uduvihm",53:"Uduvihm",55:"Tugev uduvihm",61:"Vihm",63:"Vihm",65:"Tugev vihm",71:"Lumi",73:"Lumi",75:"Tugev lumi",80:"Hoovihm",81:"Hoovihm",82:"Tugev hoovihm",95:"Äike"},
+en:{0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Light drizzle",53:"Drizzle",55:"Dense drizzle",61:"Rain",63:"Rain",65:"Heavy rain",71:"Snow",73:"Snow",75:"Heavy snow",80:"Rain showers",81:"Rain showers",82:"Violent rain showers",95:"Thunderstorm"},
+ru:{0:"Ясно",1:"Преимущественно ясно",2:"Переменная облачность",3:"Пасмурно",45:"Туман",48:"Туман",51:"Слабая морось",53:"Морось",55:"Сильная морось",61:"Дождь",63:"Дождь",65:"Сильный дождь",71:"Снег",73:"Снег",75:"Сильный снег",80:"Ливень",81:"Ливень",82:"Сильный ливень",95:"Гроза"}
+};
+const weather=(weatherNames[lang]&&weatherNames[lang][w.weather_code])||tr("conditions");
+box.innerHTML=`<strong>${weather}</strong><br>🌡️ ${tr("temperature")}: ${w.temperature_2m} °C<br>💨 ${tr("wind")}: ${w.wind_speed_10m} km/h<br>🌬️ ${tr("pressure")}: ${w.pressure_msl} hPa<br>💧 ${tr("humidity")}: ${w.relative_humidity_2m}%<br><small>${data.timezone} · ${w.time}</small>`;
 })
 .catch(()=>box.textContent=tr("error"));
 }
@@ -333,22 +364,22 @@ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"
 }
 
 const fishData=[
-{icon:"🐊",de:"Hecht",et:"Haug",ru:"Щука",tip:"Köderfisch oder große Gummiköder. Suche Krautkanten und flache Buchten."},
-{icon:"🐟",de:"Barsch",et:"Ahven",ru:"Окунь",tip:"Kleine Gummifische, Spinner und Würmer. Suche Steinpackungen und Strukturen."},
-{icon:"🐠",de:"Zander",et:"Koha",ru:"Судак",tip:"Gummifische am Grund. Besonders interessant sind Kanten und tiefere Bereiche."},
-{icon:"🐟",de:"Meerforelle",et:"Meriforell",ru:"Морская форель",tip:"Küstenbereiche, Strömung und wechselnde Wassertiefen beachten."},
-{icon:"🐟",de:"Plötze",et:"Särg",ru:"Плотва",tip:"Feine Posenmontage und kleine Haken. Ruhige Plätze und Futterstellen suchen."},
-{icon:"🐟",de:"Brasse",et:"Latikas",ru:"Лещ",tip:"Grundmontage mit Wurm oder Mais. Bodenbereiche mit Futter anlocken."}
+{icon:"🐊",de:"Hecht",et:"Haug",en:"Pike",ru:"Щука",tips:{de:"Köderfisch oder große Gummiköder. Suche Krautkanten und flache Buchten.",et:"Söödakala või suured kummist landid. Otsi rohuääri ja madalaid lahti.",en:"Dead bait or large soft lures. Look for weed edges and shallow bays.",ru:"Живец или крупные силиконовые приманки. Ищи кромки водорослей и мелководные заливы."}},
+{icon:"🐟",de:"Barsch",et:"Ahven",en:"Perch",ru:"Окунь",tips:{de:"Kleine Gummifische, Spinner und Würmer. Suche Steinpackungen und Strukturen.",et:"Väikesed kummikalad, pöörlevad landid ja ussid. Otsi kiviseid kohti ja struktuure.",en:"Small soft lures, spinners and worms. Look for rocky areas and structure.",ru:"Мелкие силиконовые приманки, блёсны и черви. Ищи каменистые места и структуры."}},
+{icon:"🐠",de:"Zander",et:"Koha",en:"Zander",ru:"Судак",tips:{de:"Gummifische am Grund. Besonders interessant sind Kanten und tiefere Bereiche.",et:"Kummikalad põhja lähedal. Eriti huvitavad on servad ja sügavamad kohad.",en:"Soft lures near the bottom. Edges and deeper areas are especially interesting.",ru:"Силиконовые приманки у дна. Особенно интересны бровки и глубокие участки."}},
+{icon:"🐟",de:"Meerforelle",et:"Meriforell",en:"Sea trout",ru:"Морская форель",tips:{de:"Küstenbereiche, Strömung und wechselnde Wassertiefen beachten.",et:"Jälgi rannikualasid, hoovusi ja vahelduvaid sügavusi.",en:"Watch coastal areas, currents and changing water depths.",ru:"Обращай внимание на прибрежные зоны, течение и перепады глубин."}},
+{icon:"🐟",de:"Plötze",et:"Särg",en:"Roach",ru:"Плотва",tips:{de:"Feine Posenmontage und kleine Haken. Ruhige Plätze und Futterstellen suchen.",et:"Õrn ujukipüük ja väikesed konksud. Otsi rahulikke kohti ja söödastatud alasid.",en:"Delicate float rig and small hooks. Look for calm spots and baited areas.",ru:"Тонкая поплавочная снасть и мелкие крючки. Ищи спокойные места и прикормленные точки."}},
+{icon:"🐟",de:"Brasse",et:"Latikas",en:"Bream",ru:"Лещ",tips:{de:"Grundmontage mit Wurm oder Mais. Bodenbereiche mit Futter anlocken.",et:"Põhjapüük ussi või maisiga. Meelita kalad söödaga põhjaaladele.",en:"Bottom rig with worm or corn. Attract fish to bottom areas with groundbait.",ru:"Донная снасть с червём или кукурузой. Привлекай рыбу прикормкой ко дну."}}
 ];
 function renderTips(){
 document.getElementById("fishTips").innerHTML=fishData.map(f=>`
-<div class="card"><h3>${f.icon} ${f[lang]}</h3><p>${f.tip}</p></div>
+<div class="card"><h3>${f.icon} ${f[lang]||f.de}</h3><p>${f.tips[lang]||f.tips.de}</p></div>
 `).join("");
 }
 
 const saved=localStorage.getItem("angelanguage");
 const browserLang=navigator.language.slice(0,2);
-const initial=saved||(["de","et","ru"].includes(browserLang)?browserLang:"de");
+const initial=saved||(["de","et","en","ru"].includes(browserLang)?browserLang:"de");
 document.getElementById("language").value=initial;
 changeLanguage(initial);
 document.getElementById("date").value=new Date().toISOString().slice(0,10);
